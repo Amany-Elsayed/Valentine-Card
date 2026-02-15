@@ -1,0 +1,208 @@
+:root {
+  --p: #ff4d6d;
+  --s: #ff8fa3;
+  --bg: linear-gradient(135deg, #fff0f3, #ffe5ec);
+  --g: rgba(255, 255, 255, 0.95);
+  --sh: 0 20px 40px rgba(255, 77, 109, 0.15);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Quicksand, sans-serif;
+  background: var(--bg);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+}
+.bg-element {
+  position: absolute;
+  opacity: 0.4;
+  animation: float 15s infinite;
+  font-size: 8rem;
+}
+.bg-1 {
+  top: -5%;
+  right: 0;
+  font-size: 15rem;
+  color: #ffccd5;
+}
+.bg-2 {
+  bottom: 5%;
+  left: 0;
+  font-size: 12rem;
+  color: #ffb3c1;
+}
+.bg-3 {
+  top: 40%;
+  left: 5%;
+  color: #fff;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-30px);
+  }
+}
+.card {
+  background: var(--g);
+  border-radius: 30px;
+  box-shadow: var(--sh);
+  width: 90%;
+  max-width: 450px;
+  padding: 2rem 1.5rem;
+  z-index: 10;
+}
+.cat-container {
+  width: 180px;
+  height: 160px;
+  margin: -70px auto 10px;
+  position: relative;
+}
+.cat-svg {
+  width: 100%;
+  animation: breathe 3s infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.02);
+  }
+}
+.feature {
+  transition: 0.3s;
+}
+.eye-happy,
+.eye-wide,
+.mouth-open {
+  opacity: 0;
+}
+.cat[data-mood="cute"] .eye-normal {
+  opacity: 0;
+}
+.cat[data-mood="cute"] .eye-happy {
+  opacity: 1;
+}
+.cat[data-mood="shocked"] .eye-normal {
+  opacity: 0;
+}
+.cat[data-mood="shocked"] .eye-wide {
+  opacity: 1;
+}
+.cat[data-mood="shocked"] .mouth-open {
+  opacity: 1;
+}
+.cat[data-mood="love"] .heart-bubble {
+  opacity: 1;
+  transform: scale(1);
+}
+.cat[data-mood="sad"] .tear {
+  opacity: 1;
+  animation: cry 1.5s infinite;
+}
+@keyframes cry {
+  to {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+@keyframes dance {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.heart-bubble {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  font-size: 2rem;
+  opacity: 0;
+}
+.heart-bubble:before {
+  content: "❤️";
+}
+.tear {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #4dacff;
+  border-radius: 50%;
+  top: 65px;
+  right: 45px;
+  opacity: 0;
+}
+.step {
+  display: none;
+  animation: fade 0.6s;
+}
+.step.active {
+  display: flex;
+  flex-direction: column;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.btn-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-direction: row-reverse;
+}
+.btn {
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary {
+  background: linear-gradient(45deg, var(--p), var(--s));
+  color: #fff;
+}
+.btn-secondary {
+  background: #fff;
+  color: var(--p);
+  border: 2px solid var(--s);
+}
+.floating-emoji {
+  position: absolute;
+  bottom: -50px;
+  animation: floatUp linear forwards;
+  opacity: 0.6;
+}
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.sparkle {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+h1 {
+  font-family: "Great Vibes";
+  color: var(--p);
+  font-size: 3rem;
+}
+p {
+  margin: 1rem 0 2rem;
+  font-size: 1.2rem;
+}
